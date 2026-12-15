@@ -100,6 +100,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 /* ---------- hero ---------- */
 .hero{padding-block:clamp(56px,10vw,120px) clamp(48px,8vw,96px);display:flex;flex-direction:column;gap:28px}
 .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow-pro{display:flex;align-items:center;gap:10px}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 var(--accent2);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 :root[data-look="cyber"] .eyebrow{text-transform:none;letter-spacing:0;color:var(--accent)}
@@ -391,12 +392,12 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
 <main id="top">
   <div class="wrap hero">
     <div class="eyebrow">
-      <span class="only-pro" style="display:flex;align-items:center;gap:10px"><span class="dot"></span>Consultant junior en architecture IA · alternance ou stage dès janvier 2027</span>
+      <span class="only-pro eyebrow-pro"><span class="dot"></span>Consultant junior en architecture IA · alternance ou stage dès janvier 2027</span>
       <span class="only-cyber"><span id="typed"></span><span class="caret"></span></span>
     </div>
-    <h1 id="title" aria-label="De l'ostéopathie au code.">
+    <h1 id="title" aria-label="De l'ostéopathie à l'IA, la cyber et la data.">
       <span class="line l1" data-text="De l'ostéopathie"></span>
-      <span class="line l2" data-text="au code."></span>
+      <span class="line l2" data-text="à"></span>
     </h1>
     <div class="hero-foot">
       <p class="lede"><strong>Je conçois des agents IA dans l'écosystème Microsoft.</strong> Consultant junior en architecture IA chez Avensea et étudiant à l'ESGI Toulouse, je m'intéresse à l'IA, à la data et à la cybersécurité. Avant le code, neuf ans d'ostéopathie m'ont appris à poser le bon diagnostic avant d'agir.</p>
@@ -748,6 +749,28 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
       if (wi < arr.length - 1) { line.appendChild(document.createTextNode(' ')); idx++; }
     });
   });
+
+  /* ---------- mot qui tourne : l'IA → la cyber → la data ---------- */
+  const ROT = ["l'IA.", 'la cyber.', 'la data.'];
+  const rot = document.createElement('span'); rot.className = 'rot';
+  const l2 = document.querySelector('#title .l2'); l2.append(document.createTextNode(' '), rot);
+  let rotChars = [];
+  function setRot(phrase) {
+    rotChars.forEach(c => { const k = chars.indexOf(c); if (k > -1) chars.splice(k, 1); });
+    rot.replaceChildren(); rotChars = [];
+    let idx = 0; const total = phrase.length + 2;
+    phrase.split(' ').forEach((word, wi, arr) => {
+      const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+      for (const ch of word) {
+        const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; c.dataset.o = ch;
+        c.style.setProperty('--t', ((idx + 2) / Math.max(1, total - 1)).toFixed(3));
+        w.appendChild(c); rotChars.push(c); chars.push(c); idx++;
+      }
+      rot.appendChild(w);
+      if (wi < arr.length - 1) { rot.appendChild(document.createTextNode(' ')); idx++; }
+    });
+    return rotChars;
+  }
 
   function scramble(els, dur = 900) {
     if (reduce) return;
@@ -1151,6 +1174,12 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
 
   addEventListener('resize', () => { buildField(); placePill(); });
   apply(saved);
+  /* rotation du mot (figée si l'utilisateur limite les animations) */
+  if (reduce) setRot("l'IA, la cyber, la data.");
+  else {
+    let ri = 0; setRot(ROT[0]);
+    setInterval(() => { if (document.hidden) return; ri = (ri + 1) % ROT.length; scramble(setRot(ROT[ri]), 520); }, 2800);
+  }
   if (!reduce) requestAnimationFrame(frame);
   document.fonts && document.fonts.ready.then(placePill);
 })();
