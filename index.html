@@ -278,6 +278,16 @@ h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(32px,4.4v
 .pump.on em{color:var(--accent)}
 .led{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s}
 .pump.on .led{background:var(--accent2);animation:ping 1.1s infinite}
+/* avensea : flux d'un agent IA, un paquet de données circule au survol */
+.v-archi{display:flex;align-items:center;justify-content:center;gap:0;padding:0 18px;font-family:var(--mono);font-size:11px}
+.v-archi .nd{position:relative;z-index:1;padding:9px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--fg);text-align:center;line-height:1.3;transition:border-color .3s,color .3s}
+.v-archi .nd b{display:block;font-weight:600}.v-archi .nd span{color:var(--muted);font-size:10px}
+.v-archi .ln{position:relative;flex:1;min-width:14px;height:2px;background:var(--line);overflow:visible}
+.v-archi .ln i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:0}
+.card:hover .v-archi .ln i{animation:packet 1.8s linear infinite;animation-delay:calc(var(--i)*.6s)}
+.card:hover .v-archi .nd{border-color:var(--accent)}
+@keyframes packet{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+:root[data-look="cyber"] .v-archi .nd{border-radius:3px}
 .viewport video{width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:var(--v-bg)}
 .v-res .code{font-size:12px;line-height:1.7}
 .big-view.vid{height:auto;overflow:hidden;background:#000}
@@ -381,7 +391,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
 <main id="top">
   <div class="wrap hero">
     <div class="eyebrow">
-      <span class="only-pro" style="display:flex;align-items:center;gap:10px"><span class="dot"></span>Alternance ou stage dès janvier 2027 · Toulouse</span>
+      <span class="only-pro" style="display:flex;align-items:center;gap:10px"><span class="dot"></span>Consultant junior en architecture IA · alternance ou stage dès janvier 2027</span>
       <span class="only-cyber"><span id="typed"></span><span class="caret"></span></span>
     </div>
     <h1 id="title" aria-label="De l'ostéopathie au code.">
@@ -389,7 +399,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
       <span class="line l2" data-text="au code."></span>
     </h1>
     <div class="hero-foot">
-      <p class="lede"><strong>J'ai appris à diagnostiquer le corps humain. Maintenant, les systèmes.</strong> Ostéopathe reconverti, étudiant à l'ESGI Toulouse, attiré par la cybersécurité, l'IA et la data, et créateur de Cadence, une appli de golf.</p>
+      <p class="lede"><strong>Je conçois des agents IA dans l'écosystème Microsoft.</strong> Consultant junior en architecture IA chez Avensea et étudiant à l'ESGI Toulouse, je m'intéresse à l'IA, à la data et à la cybersécurité. Avant le code, neuf ans d'ostéopathie m'ont appris à poser le bon diagnostic avant d'agir.</p>
       <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
         <div class="ctas">
           <a class="btn primary magnet" href="#projets">Voir mes projets <span class="arr">→</span></a>
@@ -445,10 +455,11 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
       <div class="facts-wrap">
         <h3 class="fields-title">En quelques chiffres</h3>
         <dl class="facts">
-          <div><dt data-count="9" data-suffix=" ans">9 ans</dt><dd>d'ostéopathie, entre formation et cabinet</dd></div>
-          <div><dt data-count="1">1</dt><dd>cabinet créé et développé de zéro</dd></div>
+          <div><dt data-count="2">2</dt><dd>certifications IA validées, Microsoft et IBM, et 2 en cours</dd></div>
+          <div><dt data-count="7">7</dt><dd>outils Microsoft pour l'IA utilisés en entreprise</dd></div>
+          <div><dt data-count="9">9</dt><dd>projets présentés sur ce site</dd></div>
           <div><dt data-count="15">15</dt><dd>personnes dans l'équipe que je mène pour la Skolae Game Cup</dd></div>
-          <div><dt data-count="3">3</dt><dd>disciplines en compétition : tennis, basket, TCG</dd></div>
+          <div><dt data-count="1">1</dt><dd>cabinet créé et développé de zéro</dd></div>
           <div><dt data-count="10" data-prefix="&lt; ">&lt; 10</dt><dd>d'index au golf</dd></div>
         </dl>
       </div>
@@ -459,34 +470,19 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
     <div class="wrap xp-layout">
       <div class="xp-side">
         <h2 class="scr">Expérience</h2>
-        <p>Comment j'en suis arrivé là. Observer, analyser, trouver la cause racine : la méthode n'a pas changé.</p>
+        <p>Du plus récent au plus ancien. Observer, analyser, trouver la cause racine : la méthode n'a pas changé.</p>
       </div>
       <div class="xp-list" id="xpList">
         <span class="xp-line" aria-hidden="true"><span class="xp-fill" id="xpFill"></span></span>
-        <article class="xp">
+        <article class="xp next">
           <span class="xp-node" aria-hidden="true"></span>
-          <div class="xp-when"><span class="xp-date">2013 – 2017</span><span class="xp-type">Formation</span></div>
-          <div class="xp-what"><h3>Le déclic numérique</h3><p>Bac STI2D option SIN (2013 – 2016), puis une année de DUT informatique à Blagnac.</p></div>
+          <div class="xp-when"><span class="xp-date">Janv. 2027</span><span class="xp-type">La suite</span></div>
+          <div class="xp-what"><h3>Une alternance en IA, data ou cyber</h3><p>Rythme 2 jours école / 3 jours entreprise. C'est peut-être chez vous&nbsp;?</p></div>
         </article>
         <article class="xp">
           <span class="xp-node" aria-hidden="true"></span>
-          <div class="xp-when"><span class="xp-date">Stage</span><span class="xp-type">Expérience</span></div>
-          <div class="xp-what"><h3>Logiciel embarqué</h3><span class="xp-org">Sopra Steria · aéronautique</span><p>Analyse d'anomalies sur des systèmes avion, correctifs validés sous la norme DO-178C.</p></div>
-        </article>
-        <article class="xp">
-          <span class="xp-node" aria-hidden="true"></span>
-          <div class="xp-when"><span class="xp-date">2017 – 2023</span><span class="xp-type">Formation</span></div>
-          <div class="xp-what"><h3>Formation d'ostéopathe</h3><p>Diplômé en 2023. J'y apprends la méthode : observer, analyser, trouver la cause racine plutôt que traiter le symptôme.</p></div>
-        </article>
-        <article class="xp">
-          <span class="xp-node" aria-hidden="true"></span>
-          <div class="xp-when"><span class="xp-date">2023 – 2026</span><span class="xp-type">Entrepreneur</span></div>
-          <div class="xp-what"><h3>Mon cabinet d'ostéopathie</h3><p>Créé et développé seul, avec en parallèle des collaborations et le suivi d'événements sportifs de haut niveau, dont un tournoi international de tennis. J'y apprends à gérer une activité de A à Z et à travailler sous pression. Cédé en 2026 pour revenir à ma première passion.</p></div>
-        </article>
-        <article class="xp">
-          <span class="xp-node" aria-hidden="true"></span>
-          <div class="xp-when"><span class="xp-date">Depuis 2026</span><span class="xp-type">Formation</span></div>
-          <div class="xp-what"><h3>Retour à l'informatique</h3><span class="xp-org">ESGI Toulouse</span><p>J'entre à l'ESGI et je lance Cadence, mon appli de golf.</p></div>
+          <div class="xp-when"><span class="xp-date">Depuis nov. 2026</span><span class="xp-type">Expérience</span></div>
+          <div class="xp-what"><h3>Consultant junior en architecture IA</h3><span class="xp-org">Avensea · écosystème Microsoft</span><p>J'apprends à penser une solution IA de bout en bout : le besoin, le choix des briques, l'accès aux données et l'intégration dans les outils des utilisateurs. J'y gagne une vraie pratique de Copilot Studio, Power Automate, Power Apps, Teams, SharePoint, Dataverse et Azure AI Foundry.</p></div>
         </article>
         <article class="xp">
           <span class="xp-node" aria-hidden="true"></span>
@@ -495,13 +491,23 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
         </article>
         <article class="xp">
           <span class="xp-node" aria-hidden="true"></span>
-          <div class="xp-when"><span class="xp-date">Depuis nov. 2026</span><span class="xp-type">Expérience</span></div>
-          <div class="xp-what"><h3>Consultant junior en architecture IA</h3><span class="xp-org">Avensea · écosystème Microsoft</span><p>Je conçois des agents IA proposés comme services aux structures clientes, avec Copilot Studio, Power Automate et Power Apps, Teams, SharePoint et Dataverse, et Azure AI Foundry.</p></div>
+          <div class="xp-when"><span class="xp-date">Depuis 2026</span><span class="xp-type">Formation</span></div>
+          <div class="xp-what"><h3>Retour à l'informatique</h3><span class="xp-org">ESGI Toulouse</span><p>J'entre à l'ESGI, je lance Cadence, mon appli de golf, et j'obtiens mes premières certifications IA.</p></div>
         </article>
-        <article class="xp next">
+        <article class="xp">
           <span class="xp-node" aria-hidden="true"></span>
-          <div class="xp-when"><span class="xp-date">La suite</span><span class="xp-type">Alternance</span></div>
-          <div class="xp-what"><h3>Une alternance en cyber, IA ou data</h3><p>C'est peut-être chez vous ?</p></div>
+          <div class="xp-when"><span class="xp-date">2017 – 2026</span><span class="xp-type">Avant le code</span></div>
+          <div class="xp-what"><h3>Neuf ans d'ostéopathie</h3><p>Six ans de formation, puis mon propre cabinet, créé et développé seul, avec le suivi d'événements sportifs de haut niveau. J'en garde la méthode : observer, analyser, trouver la cause racine.</p></div>
+        </article>
+        <article class="xp">
+          <span class="xp-node" aria-hidden="true"></span>
+          <div class="xp-when"><span class="xp-date">Stage</span><span class="xp-type">Expérience</span></div>
+          <div class="xp-what"><h3>Logiciel embarqué</h3><span class="xp-org">Sopra Steria · aéronautique</span><p>Analyse d'anomalies sur des systèmes avion, correctifs validés sous la norme DO-178C.</p></div>
+        </article>
+        <article class="xp">
+          <span class="xp-node" aria-hidden="true"></span>
+          <div class="xp-when"><span class="xp-date">2013 – 2017</span><span class="xp-type">Formation</span></div>
+          <div class="xp-what"><h3>Le déclic numérique</h3><p>Bac STI2D option SIN (2013 – 2016), puis une année de DUT informatique à Blagnac.</p></div>
         </article>
       </div>
     </div>
@@ -517,7 +523,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
       <div class="xp-box">
         <h3>Côté IA &amp; data</h3>
         <ol class="mini">
-          <li><span>Avensea</span>Conception d'agents IA dans l'écosystème Microsoft (Copilot Studio, Power Platform, Azure AI Foundry)</li>
+          <li><span>Avensea</span>Architecture IA dans l'écosystème Microsoft (Copilot Studio, Power Platform, Azure AI Foundry)</li>
           <li><span>Déc. 2026</span>Microsoft Certified : AI Business Professional (AB-730)</li>
           <li><span>Nov. 2026</span>IBM SkillsBuild : Intelligent by Design, Build an AI Agent</li>
           <li><span>En cours</span>Microsoft AI Transformation Leader (AB-731) et Intelligent Applications Builder (AB-410)</li>
@@ -549,6 +555,21 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
             <p>Une appli mobile de suivi de performance au golf, avec GPS sur le parcours et deux modes : joueur et coach. Commencée en projet d'école, je la poursuis seul pour la présenter au Paris Golf Show en mars 2027.</p>
             <div class="tags"><span class="tag">iPhone</span><span class="tag">Android</span><span class="tag">GPS</span><span class="tag">statistiques</span><span class="tag">IHM</span></div>
             <span class="more">Voir le projet et le site <span>→</span></span>
+          </div>
+        </a>
+        <a class="card tilt" href="#projets">
+          <div class="visual v-archi" aria-hidden="true">
+            <div class="nd"><b>Teams</b><span>question</span></div><div class="ln" style="--i:0"><i></i></div>
+            <div class="nd"><b>Copilot</b><span>agent</span></div><div class="ln" style="--i:1"><i></i></div>
+            <div class="nd"><b>Automate</b><span>action</span></div><div class="ln" style="--i:2"><i></i></div>
+            <div class="nd"><b>Dataverse</b><span>données</span></div>
+          </div>
+          <div class="card-body">
+            <span class="kind">Expérience · depuis nov. 2026</span>
+            <h3>Architecture IA</h3>
+            <p>Consultant junior chez Avensea : je conçois l'architecture d'agents IA dans l'écosystème Microsoft, du besoin jusqu'à l'intégration dans les outils des utilisateurs.</p>
+            <div class="tags"><span class="tag">Copilot Studio</span><span class="tag">Power Platform</span><span class="tag">Azure AI Foundry</span><span class="tag">Dataverse</span></div>
+            <span class="more">Voir le projet <span>→</span></span>
           </div>
         </a>
         <a class="card tilt" href="#projets">
@@ -658,11 +679,12 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
     </div>
     <div class="wrap">
       <div class="skills">
+        <div><h3>IA &amp; écosystème Microsoft</h3><p>Copilot Studio, Power Automate, Power Apps, Azure AI Foundry, Teams, SharePoint, Dataverse</p></div>
         <div><h3>Langages</h3><p>C / C++, Python, Java, SQL, JavaScript, PHP</p></div>
         <div><h3>Web &amp; data</h3><p>HTML / CSS, Bootstrap, PostgreSQL, MySQL, modélisation MCD</p></div>
         <div><h3>Systèmes &amp; réseaux</h3><p>Windows Server, AD / DNS / DHCP, TCP/IP, Cisco, VirtualBox, GLPI</p></div>
         <div><h3>Cyber &amp; embarqué</h3><p>OSINT, Root Me, TryHackMe, Arduino, capteurs</p></div>
-        <div><h3>IA</h3><p>IA générative, agents IA, prompt engineering, LLM, RAG, MCP · certifié Microsoft AB-730</p></div>
+        <div><h3>IA générative</h3><p>Agents IA, prompt engineering, LLM, RAG, MCP · certifié Microsoft AB-730</p></div>
         <div><h3>Gestion de projet</h3><p>Team leader, planning, répartition des tâches, reporting, roadmap produit</p></div>
       </div>
     </div>
@@ -971,8 +993,8 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
     card.addEventListener('pointerenter', () => { if (!reduce && !iv) iv = setInterval(step, 260); });
     card.addEventListener('pointerleave', () => { clearInterval(iv); iv = null; });
   })();
-  const tech = ['C / C++', 'Python', 'Java', 'SQL', 'JavaScript', 'PHP', 'HTML / CSS', 'Arduino'];
-  const tech2 = ['Agents IA', 'RAG', 'Windows Server', 'AD / DNS / DHCP', 'TCP/IP', 'Cisco', 'VirtualBox', 'OSINT', 'Root Me', 'TryHackMe'];
+  const tech = ['Copilot Studio', 'Power Automate', 'Power Apps', 'Azure AI Foundry', 'Python', 'SQL', 'JavaScript', 'C / C++', 'Java', 'HTML / CSS'];
+  const tech2 = ['Agents IA', 'IA générative', 'Prompt engineering', 'RAG', 'MCP', 'Dataverse', 'SharePoint', 'Windows Server', 'AD / DNS / DHCP', 'TCP/IP', 'Cisco', 'VirtualBox', 'OSINT', 'Root Me', 'TryHackMe'];
   const fill = (id, arr) => { document.getElementById(id).innerHTML = arr.concat(arr).map(t => `<span class="chip">${t}</span>`).join(''); };
   fill('t1', tech.concat(tech)); fill('t2', tech2.concat(tech2));
 
@@ -995,6 +1017,15 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
       tags: ['iPhone', 'Android', 'GPS', 'statistiques', 'IHM'],
       link: 'projets/cadence/', linkLabel: 'Voir le site de Cadence ↗', link2: 'https://cadence-golf.netlify.app', link2Label: "Essayer l'appli web ↗",
       pages: [['Site de présentation', 'assets/media/cadence-site-poster.jpg', 'assets/media/cadence-site.mp4', 'cadence · site de présentation']] },
+    avensea: { kind: 'Expérience · Avensea · depuis novembre 2026', title: 'Architecture IA',
+      desc: "Consultant junior en architecture IA chez Avensea. Je conçois l'architecture d'agents IA dans l'écosystème Microsoft : comprendre le besoin, choisir les bonnes briques, connecter les données et intégrer l'agent dans les outils que les utilisateurs ont déjà.",
+      facts: [['Ce que ça m\'apporte', 'Penser une solution IA de bout en bout et la confronter à de vrais cas d\'usage en entreprise'],
+        ['Agents et automatisation', 'Copilot Studio, Power Automate, Power Apps'],
+        ['Données et collaboration', 'Teams, SharePoint, Dataverse'],
+        ['Modèles d\'IA', 'Azure AI Foundry : déploiement et évaluation des modèles'],
+        ['Certification', 'Microsoft Certified : AI Business Professional (AB-730), AB-731 et AB-410 en cours']],
+      tags: ['Copilot Studio', 'Power Automate', 'Power Apps', 'Dataverse', 'SharePoint', 'Azure AI Foundry', 'agents IA'], url: 'architecture-ia · schéma générique',
+      pages: [['Architecture type', 'assets/media/avensea-architecture.jpg']] },
     reseau: { kind: 'Infrastructure · projets de cours ESGI', title: 'Réseau & gestion de parc',
       desc: "Deux projets d'infrastructure à l'ESGI : la mise en place des services DHCP et DNS sur une architecture réseau simulée dans Cisco Packet Tracer, puis le déploiement d'une gestion de parc avec GLPI, présentée à une DSI.",
       facts: [['Réseau', 'LAN 192.168.1.0/24 en étoile : routeur passerelle, switch, serveur DHCP/DNS, serveur web et postes clients en DHCP'], ['Analyse', 'Échanges DHCP (Discover, Offer, Request, Ack), DNS puis HTTP observés pas à pas en mode Simulation'], ['Gestion de parc', 'Inventaire du matériel, suivi des tickets d\'incident avec GLPI'], ['Rendu', 'Document technique, présentation et oral devant la DSI']],
@@ -1042,7 +1073,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:spac
       pages: [['Accueil', 'assets/media/cp-index-poster.jpg', 'assets/media/cp-index.mp4', 'cornichon-palace / index.html'], ['Nos produits', 'assets/media/cp-produits-poster.jpg', 'assets/media/cp-produits.mp4', 'cornichon-palace / produits.html'],
         ['Contact', 'assets/media/cp-contact-poster.jpg', 'assets/media/cp-contact.mp4', 'cornichon-palace / contact.html'], ['Page 404', 'assets/media/cp-404-poster.jpg', 'assets/media/cp-404.mp4', 'cornichon-palace / 404.html']] }
   };
-  const order = ['cadence', 'rpgi', 'travelnow', 'soc', 'serre', 'reseau', 'resto', 'cornichon'];
+  const order = ['cadence', 'avensea', 'rpgi', 'travelnow', 'soc', 'serre', 'reseau', 'resto', 'cornichon'];
   const ov = document.getElementById('ov');
   let lastCard = null;
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
